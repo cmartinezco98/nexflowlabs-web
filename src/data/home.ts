@@ -90,11 +90,32 @@ export const services = [
   },
 ] as const;
 
+// Proyectos hechos por NexFlow Labs para clientes, además de Alfred.
+export const projects = [
+  {
+    name: "Raíz de Lulo",
+    kind: "Tienda en línea",
+    href: "https://raizdelulo.com/",
+    domain: "raizdelulo.com",
+    text: "Tienda de ropa y accesorios para mujer y hombre con varias marcas: catálogo por categoría y por marca, favoritos, carrito y pago del pedido en línea.",
+    tags: ["Tienda en línea", "Catálogo por marca", "Shopify"],
+  },
+  {
+    name: "Latente Estudio",
+    kind: "Sitio de estudio creativo",
+    href: "https://www.latentestudio.co/",
+    domain: "latentestudio.co",
+    text: "Sitio para un estudio de branding, fotografía y diseño editorial: portafolio con fotos y videos, sus seis servicios y contacto directo por WhatsApp.",
+    tags: ["Portafolio con video", "Español e inglés", "Contacto por WhatsApp"],
+  },
+] as const;
+
 export const audiences = ["Pymes y negocios locales", "Empresas medianas", "Emprendedores y startups"] as const;
 
 export const navigation = [
   { label: "Servicios", href: "#servicios" },
   { label: "Alfred", href: "#alfred" },
+  { label: "Proyectos", href: "#proyectos" },
   { label: "Cómo trabajamos", href: "#como-trabajamos" },
   { label: "Contacto", href: "#solicitud" },
 ] as const;

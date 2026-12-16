@@ -803,6 +803,17 @@
   }
 }
 
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home .project__link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 .services__backdrop {
   position: absolute;
   top: -60px;
@@ -2132,7 +2143,8 @@
     grid-template-columns: 1fr;
   }
 
-  .services__grid {
+  .services__grid,
+  .projects__grid {
     grid-template-columns: 1fr;
   }
 

@@ -8,6 +8,7 @@ import {
   faqs,
   location,
   navigation,
+  projects,
   services,
   supportEmail,
   ticker,
@@ -112,6 +113,36 @@ function Services() {
                 <li key={example}>{example}</li>
               ))}
             </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section className="section container projects" id="proyectos" aria-labelledby="projects-title">
+      <div className="section__head reveal">
+        <h2 className="section-title" id="projects-title">
+          Otros proyectos
+        </h2>
+        <p className="section__sub">Sitios que hicimos para nuestros clientes.</p>
+      </div>
+      <div className="projects__grid">
+        {projects.map((item) => (
+          <article className="service project glass reveal" key={item.domain}>
+            <p className="eyebrow">{item.kind}</p>
+            <h3 className="service__name">{item.name}</h3>
+            <p>{item.text}</p>
+            <ul className="service__examples">
+              {item.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+            <a className="button button--glass button--small project__link" href={item.href} target="_blank" rel="noopener noreferrer">
+              Ver {item.domain}
+            </a>
           </article>
         ))}
       </div>
@@ -267,6 +298,7 @@ export function HomePage() {
         <Ticker />
         <Services />
         <Alfred />
+        <Projects />
         <Process />
         <Brief />
         <Faq />
