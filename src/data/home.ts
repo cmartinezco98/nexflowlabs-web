@@ -54,8 +54,8 @@ export const audiences = ["Pymes y negocios locales", "Empresas medianas", "Empr
 
 export const navigation = [
   { label: "Servicios", href: "#servicios" },
-  { label: "Cómo trabajamos", href: "#como-trabajamos" },
   { label: "Alfred", href: "#alfred" },
+  { label: "Cómo trabajamos", href: "#como-trabajamos" },
   { label: "Contacto", href: "#solicitud" },
 ] as const;
 

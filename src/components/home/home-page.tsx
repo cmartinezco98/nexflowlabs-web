@@ -1,6 +1,4 @@
 import { BriefWizard } from "@/components/home/brief-wizard";
-import { Device, cop, sampleTotal } from "@/components/home/device";
-import { DeviceShowcase } from "@/components/home/device-showcase";
 import { Spotlight } from "@/components/home/spotlight";
 import { OrderTour } from "@/components/home/order-tour";
 import {
@@ -10,7 +8,6 @@ import {
   faqs,
   location,
   navigation,
-  sampleDishes,
   services,
   supportEmail,
   ticker,
@@ -63,58 +60,6 @@ function Hero() {
   );
 }
 
-function AlfredStage() {
-  return (
-      <div className="stage">
-        <span className="glow" aria-hidden="true" />
-        <span className="glow glow--warm" aria-hidden="true" />
-        <div className="stage__rise">
-          <div className="stage__tilt">
-            <Device label="Celular mostrando la carta de Alfred">
-              <div className="app">
-                <div className="app__head">
-                  <span className="app__title">Carta</span>
-                  <span className="app__meta">Mesa 4</span>
-                </div>
-                {sampleDishes.map((dish) => (
-                  <div className="app__dish" key={dish.name}>
-                    <span>
-                      <b>{dish.name}</b>
-                      <span className="app__meta">{cop(dish.price)}</span>
-                    </span>
-                    <span className="app__add">+</span>
-                  </div>
-                ))}
-              </div>
-              <div className="app__sheet glass glass--light">
-                <span>Mesa 4</span>
-                <span>Pedir · {cop(sampleTotal)}</span>
-              </div>
-            </Device>
-          </div>
-        </div>
-        <div className="widget glass widget--1" aria-hidden="true">
-          <small>Alfred · ahora</small>
-          <span className="widget__row">
-            <span className="widget__dot" />
-            <b>Mesa 4</b>
-          </span>
-          <span>Pedido enviado a cocina</span>
-        </div>
-        <div className="widget glass widget--2" aria-hidden="true">
-          <small>Cocina</small>
-          <b>3 en curso</b>
-          <span>Mesa 4 · Mesa 7 · Barra</span>
-        </div>
-        <div className="widget glass widget--3" aria-hidden="true">
-          <small>Cobro con QR</small>
-          <b>{cop(sampleTotal)}</b>
-          <span>Bre-B o Nequi</span>
-        </div>
-      </div>
-  );
-}
-
 function Ticker() {
   const items = [...ticker, ...ticker];
   return (
@@ -132,31 +77,10 @@ function Ticker() {
   );
 }
 
-function Highlights() {
-  return (
-    <section className="highlights container" aria-label="Lo que hacemos">
-      <p className="spotlight">
-        Hacemos sitios web que traen clientes, aplicaciones que ordenan su operación y damos soporte cuando algo falla. Todo
-        hecho a la medida de su negocio.
-      </p>
-    </section>
-  );
-}
-
 function Alfred() {
   return (
-    <section className="section container alfred" id="alfred" aria-labelledby="alfred-title">
-      <div className="alfred__copy reveal">
-        <span className="eyebrow">Proyecto destacado</span>
-        <h2 className="section-title" id="alfred-title">
-          Alfred, de frente
-        </h2>
-        <p className="section__sub">La carta QR para restaurantes, cafés y bares, en el celular de sus clientes.</p>
-        <a className="button" href={alfredHref}>
-          Conocer Alfred
-        </a>
-      </div>
-      <AlfredStage />
+    <section className="section container" id="alfred" aria-labelledby="alfred-title">
+      <OrderTour />
     </section>
   );
 }
@@ -169,7 +93,7 @@ function Services() {
           Lo que hacemos
         </h2>
         <p className="section__sub">
-          Para {audiences.slice(0, -1).join(", ").toLowerCase()} y {audiences[audiences.length - 1].toLowerCase()}.
+          Para {audiences.join(", ").toLowerCase()}.
         </p>
       </div>
       <div className="services__grid">
@@ -340,14 +264,9 @@ export function HomePage() {
       <Nav />
       <main>
         <Hero />
-        <DeviceShowcase />
         <Ticker />
-        <Highlights />
-        <Alfred />
-        <section className="section container" id="recorrido" aria-labelledby="tour-title">
-          <OrderTour />
-        </section>
         <Services />
+        <Alfred />
         <Process />
         <Brief />
         <Faq />
