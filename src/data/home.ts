@@ -9,7 +9,7 @@ const mailBody = [
   "Hola, equipo de NexFlow Labs:",
   "",
   "Empresa o proyecto:",
-  "Qué necesitamos (sitio web, aplicación o soporte):",
+  "Qué necesitamos (sitio web, aplicación, IA o soporte):",
   "Para cuándo lo necesitamos:",
 ].join("\n");
 
@@ -48,6 +48,46 @@ export const services = [
     text: "Mantenemos sus sistemas al día y atendemos cuando algo falla, para que su equipo siga trabajando.",
     examples: ["Mantenimiento", "Ajustes y mejoras", "Atención de fallas"],
   },
+  {
+    slug: "ia-agentes",
+    name: "Chatbots y agentes de IA",
+    detail: "Atención automática",
+    icon: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 10h.01M12 10h.01M16 10h.01",
+    text: "Asistentes que responden a sus clientes en WhatsApp o en su sitio, toman sus datos y pasan la conversación a una persona cuando hace falta.",
+    examples: ["Chatbot para WhatsApp", "Asistente en su sitio web", "Agentes para tareas internas"],
+  },
+  {
+    slug: "ia-marketing",
+    name: "Marketing con IA",
+    detail: "Contenido y campañas",
+    icon: "M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14",
+    text: "Contenido para redes, anuncios y correos hecho más rápido con IA, con la voz de su marca y revisado por nuestro equipo.",
+    examples: ["Contenido para redes", "Campañas de anuncios", "Correos y boletines"],
+  },
+  {
+    slug: "ia-ventas",
+    name: "Ventas y prospección con IA",
+    detail: "Más clientes potenciales",
+    icon: "M3 17l6-6 4 4 8-8M14 7h7v7",
+    text: "Encontramos negocios que encajan con lo que usted vende y preparamos el primer contacto y el seguimiento para su equipo comercial.",
+    examples: ["Listas de prospectos", "Mensajes de primer contacto", "Seguimiento de clientes"],
+  },
+  {
+    slug: "ia-web",
+    name: "Páginas web y landings con IA",
+    detail: "Lanzamiento más rápido",
+    icon: "M3 5h18v14H3zM3 9h18M12 12v5M9.5 14.5h5",
+    text: "Sitios y landing pages hechos con ayuda de IA para salir antes, con textos e imágenes pensados para su cliente.",
+    examples: ["Landing para campañas", "Sitio con asistente integrado", "Textos e imágenes con IA"],
+  },
+  {
+    slug: "ia-consultoria",
+    name: "Consultoría y auditoría con IA",
+    detail: "Dónde usar la IA",
+    icon: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.35-4.35",
+    text: "Revisamos sus procesos y herramientas y le decimos dónde la IA le ahorra tiempo o dinero, y cómo empezar sin riesgos.",
+    examples: ["Diagnóstico de procesos", "Revisión de herramientas", "Plan para adoptar IA"],
+  },
 ] as const;
 
 export const audiences = ["Pymes y negocios locales", "Empresas medianas", "Emprendedores y startups"] as const;
@@ -67,6 +107,10 @@ export const ticker = [
   "Paneles de administración",
   "Mantenimiento",
   "Soporte técnico",
+  "Chatbots y agentes de IA",
+  "Marketing con IA",
+  "Prospección con IA",
+  "Consultoría en IA",
 ] as const;
 
 // Recorrido de dispositivos: cada servicio enfoca la pantalla donde vive.
@@ -101,7 +145,7 @@ export const sampleDishes = [
 ] as const;
 
 export const briefQuestions = [
-  { key: "need", question: "¿Qué necesita?", options: ["Un sitio web", "Una aplicación", "Soporte técnico", "Aún no lo sé"] },
+  { key: "need", question: "¿Qué necesita?", options: ["Un sitio web", "Una aplicación", "Una solución con IA", "Soporte técnico", "Aún no lo sé"] },
   { key: "when", question: "¿Para cuándo?", options: ["Lo antes posible", "En 1 a 3 meses", "Sin fecha todavía"] },
   { key: "who", question: "¿Su negocio es…?", options: ["Pyme o negocio local", "Empresa mediana", "Emprendimiento o startup"] },
 ] as const;

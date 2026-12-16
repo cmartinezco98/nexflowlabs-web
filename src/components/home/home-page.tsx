@@ -46,7 +46,7 @@ function Hero() {
         su software
       </h1>
       <p className="hero__lead">
-        Sitios, aplicaciones y soporte para pymes, empresas medianas y startups.
+        Sitios, aplicaciones, soluciones con IA y soporte para pymes, empresas medianas y startups.
       </p>
       <div className="actions hero__actions">
         <a className="button" href="#solicitud">
