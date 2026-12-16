@@ -5,11 +5,20 @@ import "./globals.css";
 /* eslint-disable @next/next/no-page-custom-font -- App Router root layout applies these design fonts globally. */
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.nexflowlabs.co"),
   title: {
     default: "NexFlow Labs",
     template: "%s | NexFlow Labs",
   },
-  description: "Desarrollo web, aplicaciones y soporte técnico desde Mosquera, Cundinamarca.",
+  description: "Sitios web, aplicaciones, soluciones con IA y soporte técnico desde Mosquera, Cundinamarca.",
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: "NexFlow Labs",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
