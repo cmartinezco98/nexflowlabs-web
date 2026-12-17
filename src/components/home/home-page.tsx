@@ -9,12 +9,15 @@ import {
   location,
   navigation,
   projects,
+  serviceWhatsappHref,
   services,
   supportEmail,
   ticker,
+  trustChips,
   whatsappHref,
   whatsappNumber,
   workSteps,
+  zones,
 } from "@/data/home";
 
 function Nav() {
@@ -40,24 +43,58 @@ function Nav() {
 function Hero() {
   return (
     <header className="hero" id="inicio">
-      <p className="hero__kicker">Desarrollo web · Aplicaciones · Soporte técnico</p>
-      <h1 className="hero__title spotlight">
-        Construimos
-        <br />
-        su software
-      </h1>
-      <p className="hero__lead">
-        Sitios, aplicaciones, soluciones con IA y soporte para pymes, empresas medianas y startups.
-      </p>
-      <div className="actions hero__actions">
-        <a className="button" href="#solicitud">
-          Cuéntenos su proyecto
-        </a>
-        <a className="button button--glass glass" href="#alfred">
-          Ver Alfred
-        </a>
+      <div className="hero__copy">
+        <p className="hero__kicker">Mosquera · Sabana de Bogotá</p>
+        <h1 className="hero__title spotlight">
+          Páginas web, apps y soporte técnico para empresas de <span className="hero__accent">la Sabana</span>
+        </h1>
+        <p className="hero__lead">
+          Sitios, aplicaciones, soluciones con IA y soporte para pymes, empresas medianas y startups.
+        </p>
+        <div className="actions hero__actions">
+          <a className="button" href="#solicitud">
+            Cuéntenos su proyecto
+          </a>
+          <a className="button button--glass glass" href={whatsappHref}>
+            Escribir por WhatsApp
+          </a>
+        </div>
+        <ul className="hero__chips" aria-label="Datos de NexFlow Labs">
+          {trustChips.map((chip) => (
+            <li key={chip}>{chip}</li>
+          ))}
+        </ul>
       </div>
+      <HeroWork />
     </header>
+  );
+}
+
+// Tres trabajos reales dibujados como ventanas, con los colores de NexFlow (sin capturas de terceros).
+function HeroWork() {
+  const items = [
+    { name: "Alfred", kind: "Carta QR para restaurantes", href: "#alfred", tone: "alfred" },
+    ...projects.map((item) => ({ name: item.name, kind: item.kind, href: "#proyectos", tone: item.domain.split(".")[0] })),
+  ];
+  return (
+    <div className="hero__work" aria-label="Trabajos de NexFlow Labs">
+      {items.map((item, index) => (
+        <a className={`work-card glass work-card--${index + 1}`} href={item.href} key={item.name}>
+          <span className="work-card__bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={`work-card__screen work-card__screen--${item.tone}`} aria-hidden="true">
+            <b />
+            <b />
+            <b />
+          </span>
+          <span className="work-card__name">{item.name}</span>
+          <span className="work-card__kind">{item.kind}</span>
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -113,6 +150,9 @@ function Services() {
                 <li key={example}>{example}</li>
               ))}
             </ul>
+            <a className="service__cta" href={serviceWhatsappHref(item.name.toLowerCase())}>
+              Consultar por WhatsApp<span className="sr-only">: {item.name}</span>
+            </a>
           </article>
         ))}
       </div>
@@ -125,7 +165,7 @@ function Projects() {
     <section className="section container projects" id="proyectos" aria-labelledby="projects-title">
       <div className="section__head reveal">
         <h2 className="section-title" id="projects-title">
-          Otros proyectos
+          Proyectos para clientes
         </h2>
         <p className="section__sub">Sitios que hicimos para nuestros clientes.</p>
       </div>
@@ -164,8 +204,11 @@ function Process() {
           <span className="process__line" />
         </div>
         <ol className="process__steps">
-          {workSteps.map((step) => (
+          {workSteps.map((step, index) => (
             <li className="process__step reveal" key={step.name}>
+              <span className="process__number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <span className="process__when">{step.when}</span>
               <h3 className="process__name">{step.name}</h3>
               <p>{step.text}</p>
@@ -203,11 +246,12 @@ function Faq() {
         <h2 className="faq__title reveal" id="faq-title">
           Preguntas frecuentes
         </h2>
-        <div className="faq__text reveal">
+        <div className="faq__list reveal">
           {faqs.map(([question, answer]) => (
-            <p key={question}>
-              <strong>{question}</strong> {answer}
-            </p>
+            <details className="faq__item" key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
           ))}
         </div>
       </div>
@@ -215,26 +259,59 @@ function Faq() {
   );
 }
 
-function Closing() {
+function Zones() {
   return (
-    <section className="closing container" id="contacto" aria-labelledby="closing-title">
-      <span className="glow" aria-hidden="true" />
-      <div className="closing__card glass reveal">
-        <h2 className="closing__title" id="closing-title">
-          Hablemos de su proyecto
+    <section className="section container zones" id="zonas" aria-labelledby="zones-title">
+      <div className="section__head reveal">
+        <h2 className="section-title" id="zones-title">
+          Dónde trabajamos
         </h2>
-        <p className="section__sub">Cuéntenos qué necesita y le respondemos con una propuesta.</p>
-        <div className="actions">
-          <a className="button" href={`mailto:${contactEmail}`}>
-            {contactEmail}
-          </a>
-          <a className="button button--glass glass" href={whatsappHref}>
-            WhatsApp {whatsappNumber}
-          </a>
+        <p className="section__sub">Estamos en {location}. Atendemos empresas de la Sabana y Bogotá.</p>
+      </div>
+      <ul className="zones__list reveal">
+        {zones.map((zone) => (
+          <li className="glass" key={zone}>
+            {zone}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Closing() {
+  const words = Array.from({ length: 6 }, () => "Hablemos de su proyecto");
+  return (
+    <section className="closing" id="contacto" aria-labelledby="closing-title">
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee__track">
+          {[...words, ...words].map((word, index) => (
+            <span key={index}>
+              {word}
+              <span className="marquee__dot" />
+            </span>
+          ))}
         </div>
-        <p className="note">
-          ¿Ya es cliente? <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
-        </p>
+      </div>
+      <div className="closing__body container">
+        <span className="glow" aria-hidden="true" />
+        <div className="closing__card glass reveal">
+          <h2 className="closing__title" id="closing-title">
+            Hablemos de su proyecto
+          </h2>
+          <p className="section__sub">Cuéntenos qué necesita y le respondemos con una propuesta.</p>
+          <div className="actions">
+            <a className="button" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+            <a className="button button--glass glass" href={whatsappHref}>
+              WhatsApp {whatsappNumber}
+            </a>
+          </div>
+          <p className="note">
+            ¿Ya es cliente? <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -244,15 +321,47 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <div className="footer__cols">
-          <p>
-            <strong>NexFlow Labs S.A.S.</strong> · {location}, Colombia
-          </p>
-          <p className="footer__links">
-            <a href={alfredHref}>Alfred</a>
-            <a href={whatsappHref}>WhatsApp</a>
-            <a href={`mailto:${contactEmail}`}>Correo</a>
-          </p>
+        <div className="footer__grid">
+          <div className="footer__col">
+            <p className="footer__brand">NexFlow Labs S.A.S.</p>
+            <p>Desarrollo web, aplicaciones y soporte técnico desde {location}, Colombia.</p>
+            {/* Pendiente: enlaces a redes sociales y perfil de Google cuando existan. */}
+          </div>
+          <nav className="footer__col" aria-label="Servicios">
+            <p className="footer__heading">Servicios</p>
+            <ul>
+              {services.map((item) => (
+                <li key={item.slug}>
+                  <a href={`#servicio-${item.slug}`}>{item.name}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="footer__col">
+            <p className="footer__heading">Zonas</p>
+            <ul>
+              {zones.map((zone) => (
+                <li key={zone}>{zone}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="footer__col">
+            <p className="footer__heading">Contacto</p>
+            <ul>
+              <li>
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+              </li>
+              <li>
+                <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+              </li>
+              <li>
+                <a href={whatsappHref}>WhatsApp {whatsappNumber}</a>
+              </li>
+              <li>
+                <a href={alfredHref}>Alfred</a>
+              </li>
+            </ul>
+          </div>
         </div>
         {/* Tres capas: neón detrás, letras en sombra con relieve, y la tinta que el reflector revela de abajo hacia arriba. */}
         <svg className="footer__wordmark" viewBox="0 0 1000 150" role="img" aria-label="NexFlow Labs">
@@ -301,6 +410,7 @@ export function HomePage() {
         <Projects />
         <Process />
         <Brief />
+        <Zones />
         <Faq />
         <Closing />
       </main>
