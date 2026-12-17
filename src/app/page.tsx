@@ -1,6 +1,6 @@
-import { HomePage } from "@/components/home/home-page";
+import { CleanPage } from "@/components/home/clean-page";
 import type { Metadata } from "next";
-import "./home.css";
+import "./clean.css";
 
 export const metadata: Metadata = {
   title: "Desarrollo web, aplicaciones y soporte técnico",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HomePage />;
+  return <CleanPage />;
 }
