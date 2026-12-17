@@ -23,17 +23,6 @@ export const whatsappHref = `https://wa.me/573152466020?text=${encodeURIComponen
 
 export const alfredHref = "https://alfred.nexflowlabs.co/";
 
-// WhatsApp con el mensaje ya escrito para un servicio concreto.
-export const serviceWhatsappHref = (service: string) =>
-  `https://wa.me/573152466020?text=${encodeURIComponent(`Hola, NexFlow Labs. Quiero información sobre ${service}.`)}`;
-
-// Fichas de confianza junto al título: solo datos confirmados.
-// Pendiente: calificación y número de reseñas de Google cuando existan (no inventar cifras).
-export const trustChips = ["Equipo en Mosquera, Cundinamarca", "Atención por WhatsApp y correo", "Alfred: 14 días gratis, sin tarjeta"] as const;
-
-// Zona de servicio PROPUESTA para SEO local: confirmar con NexFlow antes de publicar en el sitio.
-export const zones = ["Mosquera", "Funza", "Madrid", "Bogotá", "Sabana de Bogotá"] as const;
-
 export const services = [
   {
     slug: "web",
